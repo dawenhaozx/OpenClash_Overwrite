@@ -196,6 +196,10 @@ proxy-groups:
 #                 规则配置
 # =========================================
 rules:
+  # ── 失效 Fake-IP 兜底拦截（避免反查失败时落入 private_ip 走直连反复超时）──
+  - IP-CIDR,198.18.0.0/16,REJECT,no-resolve
+  - IP-CIDR6,2001:2::/64,REJECT,no-resolve
+
   # ── 私有地址 & 自定义名单（最高优先级）──
   # - SRC-IP-CIDR,192.168.50.140/32,DIRECT
   # - SRC-IP-CIDR,192.168.50.239/32,DIRECT
